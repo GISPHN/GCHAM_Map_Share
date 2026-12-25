@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugins>
+  <pyqgis_plugin name="G-CHAM Map Share" version="0.1.8">
+    <description><![CDATA[Share the open QGIS project with tablets in any location; each tablet can turn layers on and off independently.]]></description>
+    <about><![CDATA[G-CHAM Map Share lets people view the project currently open in QGIS from tablet or smartphone browsers, including from other networks, without installing an app. Each device toggles layers, pans, zooms, and taps features independently, while the QGIS styling, labels, and layer groups are preserved. Changes made in QGIS (styles, added or removed layers) are reflected on the tablets within seconds. Internet access uses a free Cloudflare Quick Tunnel (no account required); if the cloudflared tool is not already installed, it is downloaded on first use from Cloudflare's official GitHub releases and verified before use (Authenticode signature on Windows, the published SHA256 checksum on macOS and Linux). The shared URL contains an unguessable token that changes every time sharing starts and can be regenerated at any time. A tablet-optimized viewer with large switches, layer search, and a "visible only" filter is included. Check your organization's rules before sharing maps that contain personal information.]]></about>
+    <version>0.1.8</version>
+    <qgis_minimum_version>3.34.0</qgis_minimum_version>
+    <qgis_maximum_version>4.99.0</qgis_maximum_version>
+    <homepage><![CDATA[https://github.com/GISPHN/GCHAM_Map_Share#readme]]></homepage>
+    <file_name>gcham_map_share-0.1.8.zip</file_name>
+    <icon>https://raw.githubusercontent.com/GISPHN/GCHAM_Map_Share/main/gcham_map_share/icon.png</icon>
+    <author_name><![CDATA[GISPHN (Ryo Horiike)]]></author_name>
+    <download_url>https://raw.githubusercontent.com/GISPHN/GCHAM_Map_Share/main/dist/gcham_map_share-0.1.8.zip</download_url>
+    <uploaded_by><![CDATA[GISPHN]]></uploaded_by>
+    <create_date>2026-12-25T00:00:00</create_date>
+    <update_date>2026-12-25T00:00:00</update_date>
+    <experimental>False</experimental>
+    <deprecated>False</deprecated>
+    <tracker><![CDATA[https://github.com/GISPHN/GCHAM_Map_Share/issues]]></tracker>
+    <repository><![CDATA[https://github.com/GISPHN/GCHAM_Map_Share]]></repository>
+    <tags><![CDATA[G-CHAM,tablet,share,web map,remote,public health,collaboration]]></tags>
+    <downloads>0</downloads>
+    <average_vote>0</average_vote>
+    <rating_votes>0</rating_votes>
+    <external_dependencies></external_dependencies>
+    <server>False</server>
+  </pyqgis_plugin>
+</plugins>
