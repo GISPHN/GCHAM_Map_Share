@@ -211,7 +211,7 @@ def fetch_json(url, headers):
 
 
 def wait_until_published(url, ready_signal, limit=45):
-    """新しい URL の住所が世界中に行き渡るのを待つ（行き渡る前に開くと「サーバーが見つかりません」になるため）。
+    """新しい URL の住所が DNS に登録されるのを待つ（行き渡る前に開くと「サーバーが見つかりません」になるため）。
     Cloudflare の公開 DNS に住所（ホスト名）だけを問い合わせる。合言葉は送らない。
     確認できない環境でも、limit 秒たったら先に進む。"""
     host = urllib.parse.urlsplit(url).hostname or ""
@@ -368,13 +368,13 @@ class Tunnel(QObject):
         if m and not self.url and not self.pending_url:
             self.watchdog.stop()
             self.pending_url = m.group(0)
-            self._set("connecting", "もうすぐ見られるようになります…（URLを世界中に知らせています。数十秒かかることがあります）")
+            self._set("connecting", "接続の準備をしています…（数十秒ほどお待ちください）")
             threading.Thread(target=wait_until_published, args=(self.pending_url, self._published), daemon=True).start()
 
     def _on_published(self, url):
         if self.wanted and self.proc is not None and url == self.pending_url and not self.url:
             self._set_url(url)
-            self._set("online", "どこからでも見られます")
+            self._set("online", "URLを知っている人だけが、離れた場所からでも見られます")
 
     def _slow(self):
         if not self.url:

@@ -307,7 +307,7 @@ class ShareDock(QDockWidget):
         if not running:
             self._status("#8a96a3", "共有していません")
         elif url:
-            self._status("#2b8a3e", "共有中：どこからでも見られます")
+            self._status("#2b8a3e", "共有中：URLを知っている人だけが見られます")
         elif state == "failed":
             self._status("#c92a2a", text)
         else:
