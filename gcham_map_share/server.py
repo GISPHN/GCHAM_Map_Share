@@ -200,7 +200,7 @@ class ShareServer(QObject):
         # 別のプロジェクトになったら URL も新しくする（前の地図を見ていた人に新しい地図が見えないように）
         self.new_token()
         self.rebuild()
-        self.message.emit("QGISで別のプロジェクトが開かれたので、URLを新しくしました。タブレットにはQRコードかURLを渡し直してください。")
+        self.message.emit("QGISで別のプロジェクトが開かれたので、URLを新しくしました。タブレットには二次元コードかURLを渡し直してください。")
 
     def _disconnect_layers(self):
         for lyr, slot in getattr(self, "_layer_slots", []):
@@ -477,9 +477,9 @@ MIME = {".html": "text/html; charset=utf-8", ".js": "application/javascript; cha
 NOT_FOUND_HTML = """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>地図共有</title><body style="font-family:sans-serif;padding:2em;line-height:1.8;font-size:18px">
 <h1 style="font-size:22px">このURLは使えません</h1>
-<p>URLが古くなったか、共有が終了しています。<br>地図を共有している人に、新しいURLかQRコードをもらってください。</p></body>"""
+<p>URLが古くなったか、共有が終了しています。<br>地図を共有している人に、新しいURLか二次元コードをもらってください。</p></body>"""
 
-QR_PAGE = """<!doctype html><meta charset="utf-8"><title>QRコード</title>
+QR_PAGE = """<!doctype html><meta charset="utf-8"><title>二次元コード</title>
 <body style="font-family:sans-serif;text-align:center;padding:30px">
 <h1 style="font-size:22px">タブレットのカメラで読み取ってください</h1><div id="q"></div>
 <p id="u" style="word-break:break-all;color:#555"></p>
@@ -555,7 +555,7 @@ def make_handler(srv):
         def route(self):
             u = urllib.parse.urlsplit(self.path)
             parts = [p for p in u.path.split("/") if p]
-            # PC だけが開ける QR 表示ページ（QGIS 内で QR を描けない環境向け）
+            # PC だけが開ける二次元コード表示ページ（QGIS 内で描けない環境向け）
             if parts[:1] == ["__local"] and self.is_local():
                 if parts[1:] == ["qr"]:
                     return self.send(200, QR_PAGE, MIME[".html"])

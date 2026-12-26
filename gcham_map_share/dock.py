@@ -145,7 +145,7 @@ class ShareDock(QDockWidget):
         self.project.setWordWrap(True)
         v.addWidget(self.project)
 
-        # QR とURL
+        # 二次元コードとURL
         self.share_box = QFrame()
         self.share_box.setObjectName("card")
         sv = QVBoxLayout(self.share_box)
@@ -157,7 +157,7 @@ class ShareDock(QDockWidget):
         self.qr.setMinimumHeight(240)
         self.qr.setWordWrap(True)
         sv.addWidget(self.qr)
-        self.qr_big = QPushButton("QRコードを大きく表示する")
+        self.qr_big = QPushButton("二次元コードを大きく表示する")
         self.qr_big.clicked.connect(self.open_qr_page)
         sv.addWidget(self.qr_big)
         sv.addSpacing(6)
@@ -232,7 +232,7 @@ class ShareDock(QDockWidget):
             self.server.start()
             self.tunnel.start(self.server.port)
             self.timer.start()
-            self._greet(greeting("start") + "地図の共有を始めました。QRコードができるまで少しお待ちください。")
+            self._greet(greeting("start") + "地図の共有を始めました。二次元コードができるまで少しお待ちください。")
         self.refresh()
 
     def stop(self):
@@ -268,7 +268,7 @@ class ShareDock(QDockWidget):
             QDesktopServices.openUrl(QUrl("http://127.0.0.1:%d/__local/qr#%s" % (self.server.port, urllib.parse.quote(u, safe=""))))
 
     def rotate(self):
-        if QMessageBox.question(self, "G-CHAM 地図共有", "URLを作り直しますか？\n今のURL（QRコード）で見ている人は、見られなくなります。") \
+        if QMessageBox.question(self, "G-CHAM 地図共有", "URLを作り直しますか？\n今のURL（二次元コード）で見ている人は、見られなくなります。") \
                 != QMessageBox.StandardButton.Yes:
             return
         self.server.new_token()
@@ -328,7 +328,7 @@ class ShareDock(QDockWidget):
                 if img is not None:
                     self.qr.setPixmap(QPixmap.fromImage(img))
                 else:
-                    self.qr.setText("この環境ではここにQRコードを表示できません。\n下の「QRコードを大きく表示する」を押してください。")
+                    self.qr.setText("この環境ではここに二次元コードを表示できません。\n下の「二次元コードを大きく表示する」を押してください。")
                 self._qr_for = key
         else:
             self._qr_for = None

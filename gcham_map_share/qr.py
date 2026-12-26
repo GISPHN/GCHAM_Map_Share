@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""QR コードを QGIS の画面内で作る。
+"""二次元コードを QGIS の画面内で作る。
 
-QR の計算には同梱の qrcode-generator (MIT License, Kazuhiko Arase) を、Qt に組み込まれた
-JavaScript エンジンで動かす。外部の QR 作成サイトに URL を送らないので、合言葉が外に出ない。
+二次元コードの計算には同梱の qrcode-generator (MIT License, Kazuhiko Arase) を、Qt に組み込まれた
+JavaScript エンジンで動かす。外部のコード作成サイトに URL を送らないので、合言葉が外に出ない。
 JavaScript エンジンが使えない環境では None を返し、呼び出し側がブラウザ表示に切り替える。
 """
 import os
